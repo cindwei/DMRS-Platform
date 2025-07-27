@@ -1,0 +1,10 @@
+shiny
+shinywidgets
+plotly
+pandas
+numpy
+statsmodels
+scipy
+requests
+dash
+import_ipynb
