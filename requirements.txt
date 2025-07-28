@@ -8,3 +8,4 @@ scipy
 requests
 dash
 import_ipynb
+gunicorn
