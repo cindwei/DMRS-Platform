@@ -2,8 +2,7 @@
 
 ## Input File Requirements:
 ### 1: Characteristic Portfolio Returns
-Monthly excess CP returns. 
-<br>
+Monthly excess CP returns. <br>
 **3 column CSV file:**
 **"date"** in year-month-day format (e.x. 1952-07-31)
 **"char"** specifying which characteristic's portfolio return you are describing. (e.x. MKT)
