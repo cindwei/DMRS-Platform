@@ -3,56 +3,56 @@
 ## Input File Requirements:
 ### 1: Characteristic Portfolio Returns
 Monthly excess CP returns. <br>
-**3 column CSV file:**
-**"date"** in year-month-day format (e.x. 1952-07-31)
-**"char"** specifying which characteristic's portfolio return you are describing. (e.x. MKT)
+**3 column CSV file:** <br>
+**"date"** in year-month-day format (e.x. 1952-07-31) <br>
+**"char"** specifying which characteristic's portfolio return you are describing. (e.x. MKT) <br>
 **"exret"** excess returns in decimal format. (e.x. 0.02294)
 
 ### 2: Portfolio Annual
-Monthly excess returns of portfolios specified by two characteristic levels and their loading.
-**8 column CSV file:**
-**"date"** in year-month-day format (e.x. 1952-07-31)
-**"char1"** specifying the first characteristic of the portfolio's return you are describing.(e.x. INV)
-**"char2"** specifying the second characteristic of the portfolio's return you are describing.(e.x. ME)
-**"loading** specifying the characteristic of the loading you are sorting on. (e.x. MKT)
-**"char1_port"** numerical level of the first characteristic (e.x. 1, 2, or 3)
-**"char2_port"** numerical level of the first characteristic (e.x. 1, 2, or 3)
-**"load_port"** numerical level of the loading (e.x. 1, 2, or 3)
-**"exret"** excess returns in decimal format. (e.x. 0.02294)
+Monthly excess returns of portfolios specified by two characteristic levels and their loading. <br>
+**8 column CSV file:** <br>
+**"date"** in year-month-day format (e.x. 1952-07-31) <br>
+**"char1"** specifying the first characteristic of the portfolio's return you are describing.(e.x. INV) <br>
+**"char2"** specifying the second characteristic of the portfolio's return you are describing.(e.x. ME) <br>
+**"loading** specifying the characteristic of the loading you are sorting on. (e.x. MKT) <br>
+**"char1_port"** numerical level of the first characteristic (e.x. 1, 2, or 3) <br>
+**"char2_port"** numerical level of the first characteristic (e.x. 1, 2, or 3) <br>
+**"load_port"** numerical level of the loading (e.x. 1, 2, or 3) <br>
+**"exret"** excess returns in decimal format. (e.x. 0.02294) 
 
-### 3: Hedge Returns
-Same as **Characteristic Portfolio Returns**, with the hedge portfolios.
+### 3: Hedge Returns 
+Same as **Characteristic Portfolio Returns**, with the hedge portfolios. <br>
 
 ### 4: Hedge Ratios
-Annual Hedge Ratios. 
-**3 column CSV file:**
-**"ranktime"** specifying the year (e.x. 1952)
-**"cep_char"** specifying the Characteristic Efficient Portfolio characteristic. (e.x. INV)
-**"hedge_char"** specifying the Hedge characteristic. (e.x. BEME)
-**"hedge_ratio"** the numerical hedge ratio. (e.x. 0.0762294)
+Annual Hedge Ratios.  <br>
+**3 column CSV file:** <br>
+**"ranktime"** specifying the year (e.x. 1952) <br>
+**"cep_char"** specifying the Characteristic Efficient Portfolio characteristic. (e.x. INV) <br>
+**"hedge_char"** specifying the Hedge characteristic. (e.x. BEME) <br>
+**"hedge_ratio"** the numerical hedge ratio. (e.x. 0.0762294) <br>
 
 ### 5: Characteristic Efficient Portfolio Returns
-Same as **Characteristic Portfolio Returns**, with the Characteristic Efficient portfolios.
+Same as **Characteristic Portfolio Returns**, with the Characteristic Efficient portfolios. <br>
 
 ### 6: Risk Free Rate
-Monthly risk free rate.
-**2 column CSV file:**
-**"date"** in year-month-day format (e.x. 1952-07-31)
-**"RF"** risk free rate in decimal format. (e.x. 0.02294)
+Monthly risk free rate.  <br>
+**2 column CSV file:**  <br>
+**"date"** in year-month-day format (e.x. 1952-07-31) <br>
+**"RF"** risk free rate in decimal format. (e.x. 0.02294) <br>
 
 ## Outputs:
-### Characteristic Efficient Portfolio
-Cumulative returns of the CPs 
-Cumulative returns of the CEPs
-Cumulative returns of the EW Portfolios
-Cumulative returns of the optimal portfolios
+### Characteristic Efficient Portfolio 
+Cumulative returns of the CPs  <br>
+Cumulative returns of the CEPs <br>
+Cumulative returns of the EW Portfolios <br>
+Cumulative returns of the optimal portfolios <br>
 CEP sharpe ratios comparison 
 
 ### Hedge Portfolio
-Time series regressions of hedge portfolios 
-Hedge ratios time series 
+Time series regressions of hedge portfolios  <br>
+Hedge ratios time series  <br>
 Cumulative returns of the Hedge Portfolios
 
 ### Portfolio Sorts
-Average monthly excess returns for the triple-sorted portfolio
+Average monthly excess returns for the triple-sorted portfolio <br>
 Alphas and loadings for the tripple-sorted portfolios 
