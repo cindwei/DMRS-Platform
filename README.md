@@ -6,7 +6,7 @@ Monthly excess CP returns. <br>
 **3 column CSV file:** <br>
 **"date"** in year-month-day format (e.x. 1952-07-31) <br>
 **"char"** specifying which characteristic's portfolio return you are describing. (e.x. MKT) <br>
-**"exret"** excess returns in decimal format. (e.x. 0.02294)
+**"exret"** returns in excess of the risk-free rate in decimal format. (e.x. 0.02294)
 
 ### 2: Portfolio Annual
 Monthly excess returns of portfolios specified by two characteristic levels and their loading. <br>
@@ -18,7 +18,7 @@ Monthly excess returns of portfolios specified by two characteristic levels and 
 **"char1_port"** numerical level of the first characteristic (e.x. 1, 2, or 3) <br>
 **"char2_port"** numerical level of the first characteristic (e.x. 1, 2, or 3) <br>
 **"load_port"** numerical level of the loading (e.x. 1, 2, or 3) <br>
-**"exret"** excess returns in decimal format. (e.x. 0.02294) 
+**"exret"** returns in excess of the risk-free rate in decimal format. (e.x. 0.02294) 
 
 ### 3: Hedge Returns 
 Same as **Characteristic Portfolio Returns**, with the hedge portfolios. <br>
