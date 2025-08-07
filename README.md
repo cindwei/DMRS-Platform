@@ -14,7 +14,7 @@ dropbox_links=[  <br>
 
 ## Input File Requirements:
 ### 1: Characteristic Portfolio Returns
-Monthly excess CP returns. <br>
+Monthly excess CP returns. **This must include a "MKT" column.** <br>
 **3 column CSV file:** <br>
 **"date"** in year-month-day format (e.x. 1952-07-31) <br>
 **"char"** specifying which characteristic's portfolio return you are describing. (e.x. MKT) <br>
