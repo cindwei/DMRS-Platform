@@ -1,6 +1,6 @@
 # DMRS-Front-End
 ## To Run Code With Unique Inputs:
-In app.py, change the dropbox_links variable under **# LOAD DATA** to a list of links to your files. Make sure the URLs end in "dl=1" and not "dl=0." These should be five links in the following order:  <br>
+In **app.py**, change the **dropbox_links** variable under **# LOAD DATA** to a list of links to your files. Make sure the URLs end in "dl=1" and not "dl=0." These should be five links in the following order:  <br>
 
 e.x.  <br>
 dropbox_links=[  <br>
