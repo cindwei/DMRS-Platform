@@ -1,5 +1,5 @@
 # DMRS-Front-End
-## To run code:
+## To Run Code With Unique Inputs:
 In app.py, change the dropbox_links variable under **# LOAD DATA** to a list of links to your files. Make sure the URLs end in "dl=1" and not "dl=0." These should be five links in the following order:  <br>
 
 e.x.  <br>
@@ -7,9 +7,9 @@ dropbox_links=[  <br>
     "https://www.dropbox.com...&dl=1",  **#CP Returns** <br>
     "https://www.dropbox.com...&dl=1", **#Portfolio Annual**  <br>
     "https://www.dropbox.com...&dl=1", **#Hedge Returns**  <br>
-    "https://www.dropbox.com...&dl=1", **Hedge Ratios**  <br>
-    "https://www.dropbox.com...&dl=1", ***CEP Returns**  <br>
-    https://www.dropbox.com...&dl=1" ***RF Monthly**  <br>
+    "https://www.dropbox.com...&dl=1", **#Hedge Ratios**  <br>
+    "https://www.dropbox.com...&dl=1", **#CEP Returns**  <br>
+    https://www.dropbox.com...&dl=1" **#RF Monthly**  <br>
 ]
 
 ## Input File Requirements:
