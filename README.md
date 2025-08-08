@@ -37,7 +37,7 @@ Same as **Characteristic Portfolio Returns**, with the hedge portfolios. <br>
 
 ### 4: Hedge Ratios
 Annual Hedge Ratios.  <br>
-**3 column CSV file:** <br>
+**4 column CSV file:** <br>
 **"ranktime"** specifying the year (e.x. 1952) <br>
 **"cep_char"** specifying the Characteristic Efficient Portfolio characteristic. (e.x. INV) <br>
 **"hedge_char"** specifying the Hedge characteristic. (e.x. BEME) <br>
