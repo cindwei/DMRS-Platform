@@ -1,45 +1,57 @@
 from dash import Dash, html, dcc, Input, Output
 import plotly.graph_objects as go
+
 import pandas as pd
 import numpy as np
+
 import requests
 from io import BytesIO
+
 import import_ipynb
 import DMRS 
 
-# LOAD DATA
-dropbox_links=[
-    "https://www.dropbox.com/scl/fi/n0z022kezlsm8jqdmm2c6/cp_returns_monthly.csv?rlkey=5ut6xy1qmt4sb3jm35xisr8m8&st=0z71riq6&dl=1",
-    "https://www.dropbox.com/scl/fi/wifgiwmnbbvs1l9r72r2a/portsort_returns_monthly.csv?rlkey=n0b6ofwkma08jl019hjm1uebt&st=odzpic5f&dl=1",
-    "https://www.dropbox.com/scl/fi/5fgnm4qm3n28dqg1edinj/hedge_returns_monthly.csv?rlkey=s6fta69i22r3h3dsmn2gh5jgy&st=4dkoj9zl&dl=1",
-    "https://www.dropbox.com/scl/fi/qm7rvq5j0h0vf3dg9rzk4/hedge_ratios.csv?rlkey=q1gaeh2ujbnaol96vld8vb363&st=0bbml2e7&dl=1",
-    "https://www.dropbox.com/scl/fi/aska81o084j10y4mgissy/cep_returns_monthly.csv?rlkey=tkjnacgmqyup6d47ufp4wvbo2&st=iipfz7yn&dl=1",
-    "https://www.dropbox.com/scl/fi/78is62x9g59mo7woe73mx/rf_monthly.csv?rlkey=2r4byd1txfper86ajdzafqsi3&st=wn7gw3j5&dl=1"
-]
+import itertools
 
-files = {
-    "CP_Returns": pd.read_csv(BytesIO(requests.get(dropbox_links[0]).content)),
-    "Port_Annual": pd.read_csv(BytesIO(requests.get(dropbox_links[1]).content)),
-    "Hedge_Returns":pd.read_csv(BytesIO(requests.get(dropbox_links[2]).content)),
-    "Hedge_Ratios":pd.read_csv(BytesIO(requests.get(dropbox_links[3]).content)),
-    "CEP_Returns":pd.read_csv(BytesIO(requests.get(dropbox_links[4]).content)),
-    "RF_Monthly":pd.read_csv(BytesIO(requests.get(dropbox_links[5]).content)),
+# LOAD DATA
+dropbox_links={
+    "CP_Returns":"https://www.dropbox.com/scl/fi/n0z022kezlsm8jqdmm2c6/cp_returns_monthly.csv?rlkey=5ut6xy1qmt4sb3jm35xisr8m8&st=0z71riq6&dl=1",
+    "Port_Annual":"https://www.dropbox.com/scl/fi/wifgiwmnbbvs1l9r72r2a/portsort_returns_monthly.csv?rlkey=n0b6ofwkma08jl019hjm1uebt&st=odzpic5f&dl=1",
+    "Hedge_Returns":"https://www.dropbox.com/scl/fi/5fgnm4qm3n28dqg1edinj/hedge_returns_monthly.csv?rlkey=s6fta69i22r3h3dsmn2gh5jgy&st=4dkoj9zl&dl=1",
+    "Hedge_Ratios":"https://www.dropbox.com/scl/fi/qm7rvq5j0h0vf3dg9rzk4/hedge_ratios.csv?rlkey=q1gaeh2ujbnaol96vld8vb363&st=0bbml2e7&dl=1",
+    "CEP_Returns":"https://www.dropbox.com/scl/fi/aska81o084j10y4mgissy/cep_returns_monthly.csv?rlkey=tkjnacgmqyup6d47ufp4wvbo2&st=iipfz7yn&dl=1",
+    "RF_Monthly":"https://www.dropbox.com/scl/fi/78is62x9g59mo7woe73mx/rf_monthly.csv?rlkey=2r4byd1txfper86ajdzafqsi3&st=wn7gw3j5&dl=1"
 }
 
-# Input Processing
-files["CP_Returns"]["date"]=pd.to_datetime(files["CP_Returns"]["date"])
-files["CEP_Returns"]["date"]=pd.to_datetime(files["CEP_Returns"]["date"])
-files["RF_Monthly"]["date"]=pd.to_datetime(files["RF_Monthly"]["date"])
-files["Port_Annual"]["date"]=pd.to_datetime(files["Port_Annual"]["date"])
-files["Hedge_Returns"]["date"]=pd.to_datetime(files["Hedge_Returns"]["date"])
-files["Hedge_Ratios"]["ranktime"] = pd.to_datetime(files["Hedge_Ratios"]["ranktime"], format="%Y")
+def fetch_csv(url: str, **read_csv_kwargs) -> pd.DataFrame:
+    resp = requests.get(url, timeout=15)
+    resp.raise_for_status()
+    return pd.read_csv(BytesIO(resp.content), **read_csv_kwargs)
+
+files = {name: fetch_csv(link) for name, link in dropbox_links.items()}
+
+# Input processing
 unique_chars=files["CP_Returns"]["char"].unique()
-unique_char1,unique_char2,loadings=files["Port_Annual"]["char1"].unique(),files["Port_Annual"]["char2"].unique(),list(files["Port_Annual"]["loading"].unique())
-char_combos=[]
-for c in unique_char1:
-    for c2 in unique_char2:
-        char_combos.append((c,c2))
 available_hedge_chars = ["h_" + char for char in files["Hedge_Returns"]["char"].unique()]
+
+for key, col in [
+    ("CP_Returns", "date"),
+    ("CEP_Returns", "date"),
+    ("RF_Monthly", "date"),
+    ("Port_Annual", "date"),
+    ("Hedge_Returns", "date"),
+]:
+    files[key][col] = pd.to_datetime(files[key][col], errors="coerce")
+
+# Convert ranktime 
+files["Hedge_Ratios"]["ranktime"] = pd.to_datetime(
+    files["Hedge_Ratios"]["ranktime"], format="%Y", errors="coerce"
+)
+
+unique_char1 = files["Port_Annual"]["char1"].unique()
+unique_char2 = files["Port_Annual"]["char2"].unique()
+loadings = files["Port_Annual"]["loading"].unique().tolist()
+
+char_combos = list(itertools.product(unique_char1, unique_char2))
 
 # Generate timestamps
 dates = pd.date_range(
@@ -51,7 +63,7 @@ date_to_pos = {date: int(date.timestamp()) for date in dates}
 pos_to_date = {v: k for k, v in date_to_pos.items()}
 date_positions = list(date_to_pos.values())
 
-# Build Static Figures
+# Build static figures
 figures_dict = {}
 
 def add_fig(label, func, *args):
@@ -68,7 +80,6 @@ def add_fig(label, func, *args):
 
 
 add_fig("Cumulative Characteristic Portfolio Returns", DMRS.plot_cumulative_cp_returns, files["CP_Returns"], files["RF_Monthly"])
-# add_fig("Hedge Ratio Time Series", DMRS.build_figure_2, files["Hedge_Ratios"])
 add_fig("Cumulative Characteristic Efficient Portfolio Returns", DMRS.plot_cumulative_cep_returns, files["CEP_Returns"], files["RF_Monthly"])
 add_fig("Characteristic Efficient Portfolio Sharpe Ratio Comparison", DMRS.format_rc_tables_visual, files["CP_Returns"], files["CEP_Returns"], unique_chars)
 add_fig("Cumulative Characteristic Portfolios Versus Characteristic Efficient Portfolios", DMRS.plot_avg_cumulative_cp_cep, files["CP_Returns"], files["CEP_Returns"], files["RF_Monthly"])
@@ -138,7 +149,7 @@ def custom_figure_3_table(df, factor_label, coefficient_symbol="β̂"):
         m = re.search(r"[-+]?\d*\.?\d+(?:[eE][-+]?\d+)?", first)
         return float(m.group()) if m else np.nan
 
-    # Remove any pre-existing Avg. rows 
+    # Remove any other avg rows
     is_pre_avg = df[col0].astype(str).str.strip().isin(["Avg.", "Avg. of Avg."])
     df = df.loc[~is_pre_avg].copy()
 
@@ -149,9 +160,9 @@ def custom_figure_3_table(df, factor_label, coefficient_symbol="β̂"):
             groups_in_order.append(v)
             seen.add(v)
 
-    # Build table rows WITHOUT inserting the per-block "Avg." rows
+    # Build table rows minus per block avgs
     blocks = []
-    avg_rows = []  # store the block averages to compute "Avg. of Avg."
+    avg_rows = []  # store the block averages to compute avgs of avg
     for g in groups_in_order:
         block = df[df[col0] == g].copy()
         # compute block average (coefficients only)
@@ -166,7 +177,7 @@ def custom_figure_3_table(df, factor_label, coefficient_symbol="β̂"):
 
     df_no_block_avgs = pd.concat(blocks, ignore_index=True) if blocks else df.copy()
 
-    # Append a "Avg. of Avg." row
+    # Append avgs of avgs
     if avg_rows:
         avg_of_avg = {col0: "Avg.", col1: ""}
         for vc in value_cols:
